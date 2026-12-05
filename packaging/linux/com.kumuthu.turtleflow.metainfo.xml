@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.kumuthu.turtleflow</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+
+  <name>TurtleFlow</name>
+  <summary>Organise your work on Kanban boards</summary>
+  <developer id="com.kumuthu">
+    <name>Kumuthu Edirisinghe</name>
+  </developer>
+
+  <description>
+    <p>
+      TurtleFlow is a simple Kanban board for your desktop. Each board is a single
+      .turtle file that you can keep wherever you like, and every change is saved
+      to it straight away.
+    </p>
+    <ul>
+      <li>Start every board with backlog, in-progress and done columns</li>
+      <li>Add, rename, delete and reorder columns by dragging</li>
+      <li>Drag cards between columns</li>
+      <li>Give each card a description and a checklist</li>
+      <li>Open several boards side by side, one per window</li>
+      <li>Dark and light styles</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">com.kumuthu.turtleflow.desktop</launchable>
+  <provides>
+    <binary>turtleflow</binary>
+    <mediatype>application/vnd.kumuthu.turtleflow</mediatype>
+  </provides>
+
+  <url type="homepage">https://github.com/kumuthu53/turtleflow</url>
+  <url type="bugtracker">https://github.com/kumuthu53/turtleflow/issues</url>
+  <url type="vcs-browser">https://github.com/kumuthu53/turtleflow</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/kumuthu53/turtleflow/v0.1.0/packaging/screenshots/board-dark.png</image>
+      <caption>A board in the dark style</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/kumuthu53/turtleflow/v0.1.0/packaging/screenshots/card.png</image>
+      <caption>A card with its description and checklist</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/kumuthu53/turtleflow/v0.1.0/packaging/screenshots/board-light.png</image>
+      <caption>The light style</caption>
+    </screenshot>
+  </screenshots>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#a9c6e3</color>
+    <color type="primary" scheme_preference="dark">#12294a</color>
+  </branding>
+
+  <content_rating type="oars-1.1"/>
+
+  <requires>
+    <display_length compare="ge">560</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-05">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

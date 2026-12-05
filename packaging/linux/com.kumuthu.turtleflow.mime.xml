@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Install to share/mime/packages/ (e.g. /app/share/mime/packages/ in the Flatpak). -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/vnd.kumuthu.turtleflow">
+    <comment>TurtleFlow board</comment>
+    <sub-class-of type="application/vnd.sqlite3"/>
+    <icon name="com.kumuthu.turtleflow"/>
+    <glob pattern="*.turtle"/>
+  </mime-type>
+</mime-info>
