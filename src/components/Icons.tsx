@@ -14,6 +14,7 @@ function Icon({ children, ...props }: IconProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className="icon"
       {...props}
     >
       {children}
@@ -91,5 +92,18 @@ export const ChecklistIcon = (p: IconProps) => (
   <Icon {...p}>
     <rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2" />
     <path d="M5 8.2l2 2 4-4.4" />
+  </Icon>
+);
+
+export const SettingsIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12.81 6.30 L14.62 6.66 L14.62 9.34 L12.81 9.70 L12.60 10.20 L13.63 11.73 L11.73 13.63 L10.20 12.60 L9.70 12.81 L9.34 14.62 L6.66 14.62 L6.30 12.81 L5.80 12.60 L4.27 13.63 L2.37 11.73 L3.40 10.20 L3.19 9.70 L1.38 9.34 L1.38 6.66 L3.19 6.30 L3.40 5.80 L2.37 4.27 L4.27 2.37 L5.80 3.40 L6.30 3.19 L6.66 1.38 L9.34 1.38 L9.70 3.19 L10.20 3.40 L11.73 2.37 L13.63 4.27 L12.60 5.80Z" />
+    <circle cx="8" cy="8" r="2.1" />
+  </Icon>
+);
+
+export const MinusIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3 8h10" />
   </Icon>
 );

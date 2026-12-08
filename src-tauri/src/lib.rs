@@ -1,4 +1,5 @@
 mod db;
+mod preferences;
 
 use std::{
     collections::HashMap,
@@ -307,6 +308,7 @@ pub fn run() {
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(AppState::default())
+        .manage(preferences::PreferencesLock::default())
         .setup(|app| {
             let files = files_from_args();
             if files.is_empty() {
@@ -346,6 +348,8 @@ pub fn run() {
             add_checklist_item,
             update_checklist_item,
             delete_checklist_item,
+            preferences::get_preferences,
+            preferences::set_zoom,
         ])
         .build(tauri::generate_context!())
         .expect("error while building TurtleFlow");

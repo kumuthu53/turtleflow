@@ -11,7 +11,9 @@ A desktop Kanban app built with Tauri 2, React and SQLite. Each board is a singl
 - **Columns**: add one with **Add Column**. Rename by double-clicking the name or from the **⋯** menu, and delete from the same menu. Drag a column by its header to reorder it.
 - **Cards**: add one with **Add Card**. Drag cards within a column or to another column. Click a card to open its full form: title, description and checklist.
 - **Checklist**: click the square to tick an item, which puts a cross in it. Press **Enter** in an item to add a new item below it. Press **Backspace** in an empty item to remove it.
-- **Theme**: dark by default. The sun/moon button switches it, and the choice is saved in the board file.
+- **Settings** (gear button, top right):
+  - **Dark Mode**: on by default. The choice is saved in the board file.
+  - **Zoom**: scales the board and card form, but not the header. **Ctrl +** / **Ctrl −** zoom in and out, and **Ctrl 0** resets (⌘ on macOS). Zoom is a per-user preference that applies to every board. It's saved to `preferences.json` in the app's config folder: `~/.config/com.kumuthu.turtleflow/` on Linux, or `~/.var/app/com.kumuthu.turtleflow/config/com.kumuthu.turtleflow/` under Flatpak.
 
 ## File format
 

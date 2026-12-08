@@ -1,7 +1,7 @@
 import logo from "../assets/turtleflow-logo.svg";
 import type { Theme } from "../api";
 import { FolderOpenIcon, NewBoardIcon } from "./Icons";
-import { ThemeToggle } from "./ThemeToggle";
+import { SettingsMenu } from "./SettingsMenu";
 
 interface Props {
   theme: Theme;
@@ -14,7 +14,7 @@ export default function Launcher({ theme, onToggleTheme, onCreate, onOpen }: Pro
   return (
     <main className="launcher">
       <div className="launcher-theme">
-        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        <SettingsMenu theme={theme} onToggleTheme={onToggleTheme} />
       </div>
       <div className="launcher-content">
         <img src={logo} className="launcher-logo" alt="" />

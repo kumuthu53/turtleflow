@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
-import { api, errorMessage, pickExistingBoardFile, pickNewBoardFile, type Board, type Theme } from "./api";
+import { listen } from "@tauri-apps/api/event";
+import { api, errorMessage, pickExistingBoardFile, pickNewBoardFile, type Board, type Preferences, type Theme } from "./api";
+import { DEFAULT_ZOOM, zoomIn, zoomOut, zoomShortcut } from "./zoom";
 import Launcher from "./components/Launcher";
 import BoardView from "./components/BoardView";
 import { ErrorToast } from "./components/ErrorToast";
@@ -16,7 +18,47 @@ export default function App() {
   const [ready, setReady] = useState(false);
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [error, setError] = useState<string | null>(null);
+  const [zoom, setZoomState] = useState(DEFAULT_ZOOM);
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
   const hasBoard = useRef(false);
+
+  // Zoom is a per-user preference shared by all boards. It is stored by the
+  // backend in the user's config folder, and every window is told when it changes.
+  useEffect(() => {
+    api.getPreferences().then((p) => setZoomState(p.zoom), () => {});
+    const unlisten = listen<Preferences>("preferences-changed", (e) => setZoomState(e.payload.zoom));
+    return () => {
+      unlisten.then((f) => f());
+    };
+  }, []);
+
+  const setZoom = useCallback((next: number) => {
+    setZoomState(next);
+    api.setZoom(next).catch((e) => setError(`Could not save the zoom level: ${errorMessage(e)}`));
+  }, []);
+
+  const zoomControls = {
+    zoom,
+    onZoomIn: () => setZoom(zoomIn(zoomRef.current)),
+    onZoomOut: () => setZoom(zoomOut(zoomRef.current)),
+    onZoomReset: () => setZoom(DEFAULT_ZOOM),
+  };
+
+  // Ctrl + "+" / Ctrl + "-" / Ctrl + 0, while a board is open.
+  useEffect(() => {
+    if (!board) return;
+    const onKey = (e: KeyboardEvent) => {
+      const action = zoomShortcut(e);
+      if (!action) return;
+      e.preventDefault();
+      if (action === "in") setZoom(zoomIn(zoomRef.current));
+      else if (action === "out") setZoom(zoomOut(zoomRef.current));
+      else setZoom(DEFAULT_ZOOM);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [board, setZoom]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -95,6 +137,7 @@ export default function App() {
           board={board}
           theme={theme}
           onToggleTheme={toggleTheme}
+          zoom={zoomControls}
           onCreateBoard={createBoard}
           onOpenBoard={openBoard}
           onError={setError}

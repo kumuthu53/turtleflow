@@ -38,6 +38,11 @@ export interface CardDetail {
 
 export type Theme = "dark" | "light";
 
+/** Per-user preferences, shared by every board (stored outside the .turtle files). */
+export interface Preferences {
+  zoom: number;
+}
+
 const FILTERS = [{ name: "TurtleFlow board", extensions: ["turtle"] }];
 
 /** Asks for a location and creates a new board file there. Returns its path. */
@@ -59,6 +64,9 @@ export const api = {
   openBoardWindow: (path: string) => invoke<void>("open_board_window", { path }),
   getBoard: () => invoke<Board>("get_board"),
   setSetting: (key: string, value: string) => invoke<void>("set_setting", { key, value }),
+
+  getPreferences: () => invoke<Preferences>("get_preferences"),
+  setZoom: (zoom: number) => invoke<Preferences>("set_zoom", { zoom }),
 
   addColumn: (name: string) => invoke<Column>("add_column", { name }),
   renameColumn: (id: number, name: string) => invoke<void>("rename_column", { id, name }),

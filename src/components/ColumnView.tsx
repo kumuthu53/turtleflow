@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { Column } from "../api";
 import { CardItem, CardPreview } from "./CardItem";
 import { InlineInput } from "./InlineInput";
 import { MoreIcon, PencilIcon, PlusIcon, TrashIcon } from "./Icons";
+import { useDismiss } from "./useDismiss";
 
 interface Props {
   column: Column;
@@ -76,20 +77,8 @@ export function ColumnView({ column, onRename, onDelete, onAddCard, onOpenCard }
 function ColumnMenu({ onRename, onDelete }: { onRename: () => void; onDelete: () => void }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: Event) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(ref, open, close);
 
   const choose = (action: () => void) => () => {
     setOpen(false);

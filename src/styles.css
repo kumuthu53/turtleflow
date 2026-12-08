@@ -14,6 +14,16 @@
   font-display: block;
 }
 
+/* ------------------------------------------------------------------ zoom -- */
+
+/* Sizes are written as calc(Npx * var(--z)). --z is 1 everywhere except the
+   board area (.board-zoom), which sets it to the user's zoom level, so zooming
+   scales the columns, cards and card form but not the header. Borders, shadows
+   and scrollbars keep fixed sizes so they stay crisp. */
+:root {
+  --z: 1;
+}
+
 /* ---------------------------------------------------------------- themes -- */
 
 :root,
@@ -90,7 +100,7 @@ body,
 
 body {
   font-family: "Adwaita Sans", sans-serif;
-  font-size: 14px;
+  font-size: calc(14px * var(--z));
   line-height: 1.45;
   color: var(--text);
   background: var(--bg);
@@ -148,10 +158,10 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 7px 14px;
+  gap: calc(8px * var(--z));
+  padding: calc(7px * var(--z)) calc(14px * var(--z));
   border: none;
-  border-radius: 8px;
+  border-radius: calc(8px * var(--z));
   background: var(--hover);
   font-weight: 600;
   cursor: pointer;
@@ -183,13 +193,13 @@ h3 {
   color: var(--text);
 }
 .button.large {
-  padding: 11px 22px;
-  font-size: 15px;
-  border-radius: 10px;
+  padding: calc(11px * var(--z)) calc(22px * var(--z));
+  font-size: calc(15px * var(--z));
+  border-radius: calc(10px * var(--z));
 }
 .button.small {
-  padding: 5px 10px;
-  font-size: 13px;
+  padding: calc(5px * var(--z)) calc(10px * var(--z));
+  font-size: calc(13px * var(--z));
 }
 .button.wide {
   width: 100%;
@@ -199,11 +209,11 @@ h3 {
 .icon-button {
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: calc(32px * var(--z));
+  height: calc(32px * var(--z));
   padding: 0;
   border: none;
-  border-radius: 8px;
+  border-radius: calc(8px * var(--z));
   background: transparent;
   color: var(--muted);
   cursor: pointer;
@@ -214,9 +224,9 @@ h3 {
   color: var(--text);
 }
 .icon-button.small {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: calc(24px * var(--z));
+  height: calc(24px * var(--z));
+  border-radius: calc(6px * var(--z));
 }
 .icon-button.destructive:hover {
   background: var(--danger-soft);
@@ -225,9 +235,9 @@ h3 {
 
 .entry {
   width: 100%;
-  padding: 8px 10px;
+  padding: calc(8px * var(--z)) calc(10px * var(--z));
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border-radius: calc(8px * var(--z));
   background: var(--entry);
   outline: none;
 }
@@ -248,43 +258,57 @@ textarea::placeholder {
   height: 100%;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: calc(24px * var(--z));
 }
 .launcher-theme {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: calc(12px * var(--z));
+  right: calc(12px * var(--z));
 }
 .launcher-content {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: 420px;
+  max-width: calc(420px * var(--z));
 }
 .launcher-logo {
-  width: 128px;
-  height: 128px;
-  border-radius: 28px;
+  width: calc(128px * var(--z));
+  height: calc(128px * var(--z));
+  border-radius: calc(28px * var(--z));
   box-shadow: var(--shadow-lift);
-  margin-bottom: 24px;
+  margin-bottom: calc(24px * var(--z));
 }
 .launcher h1 {
-  font-size: 32px;
+  font-size: calc(32px * var(--z));
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 .launcher p {
-  margin: 8px 0 28px;
+  margin: calc(8px * var(--z)) 0 calc(28px * var(--z));
 }
 .launcher-actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 280px;
+  gap: calc(10px * var(--z));
+  width: calc(280px * var(--z));
 }
 
 /* ----------------------------------------------------------------- board -- */
+
+.board-zoom {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: calc(14px * var(--z));
+}
+
+.icon {
+  width: calc(16px * var(--z));
+  height: calc(16px * var(--z));
+  flex-shrink: 0;
+}
 
 .board-window {
   height: 100%;
@@ -296,35 +320,35 @@ textarea::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 10px 14px 10px 16px;
+  gap: calc(16px * var(--z));
+  padding: calc(10px * var(--z)) calc(14px * var(--z)) calc(10px * var(--z)) calc(16px * var(--z));
   background: var(--header);
   border-bottom: 1px solid var(--border);
 }
 .board-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: calc(12px * var(--z));
   min-width: 0;
 }
 .board-title > div {
   min-width: 0;
 }
 .board-logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: calc(32px * var(--z));
+  height: calc(32px * var(--z));
+  border-radius: calc(8px * var(--z));
   flex-shrink: 0;
 }
 .board-title h1 {
-  font-size: 16px;
+  font-size: calc(16px * var(--z));
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .board-path {
-  font-size: 12px;
+  font-size: calc(12px * var(--z));
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -335,7 +359,7 @@ textarea::placeholder {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: calc(4px * var(--z));
   flex-shrink: 0;
 }
 
@@ -343,8 +367,8 @@ textarea::placeholder {
   flex: 1;
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 16px;
+  gap: calc(14px * var(--z));
+  padding: calc(16px * var(--z));
   overflow-x: auto;
   overflow-y: hidden;
 }
@@ -353,8 +377,8 @@ textarea::placeholder {
 
 .column,
 .add-column {
-  flex: 0 0 288px;
-  width: 288px;
+  flex: 0 0 calc(288px * var(--z));
+  width: calc(288px * var(--z));
 }
 
 .column {
@@ -363,7 +387,7 @@ textarea::placeholder {
   max-height: 100%;
   background: var(--column);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: calc(12px * var(--z));
 }
 .column.placeholder-column {
   opacity: 0.4;
@@ -379,14 +403,14 @@ textarea::placeholder {
 .column-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 6px 6px 14px;
-  min-height: 46px;
+  gap: calc(8px * var(--z));
+  padding: calc(8px * var(--z)) calc(6px * var(--z)) calc(6px * var(--z)) calc(14px * var(--z));
+  min-height: calc(46px * var(--z));
   cursor: grab;
 }
 .column-header h2 {
   flex: 1;
-  font-size: 14px;
+  font-size: calc(14px * var(--z));
   font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -394,44 +418,44 @@ textarea::placeholder {
 }
 .column-header .count {
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--z));
   font-weight: 600;
   background: var(--hover);
-  border-radius: 10px;
-  padding: 1px 8px;
+  border-radius: calc(10px * var(--z));
+  padding: calc(1px * var(--z)) calc(8px * var(--z));
 }
 .column-header .inline-input.rename {
   flex: 1;
-  padding-right: 8px;
+  padding-right: calc(8px * var(--z));
 }
 
 .column-cards {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 2px 8px 8px;
+  gap: calc(8px * var(--z));
+  padding: calc(2px * var(--z)) calc(8px * var(--z)) calc(8px * var(--z));
   overflow-y: auto;
-  min-height: 12px;
+  min-height: calc(12px * var(--z));
 }
 
 .add-card {
-  margin: 0 8px 8px;
-  width: calc(100% - 16px);
+  margin: 0 calc(8px * var(--z)) calc(8px * var(--z));
+  width: calc(100% - calc(16px * var(--z)));
 }
 
 .add-column {
-  padding: 4px;
-  border-radius: 12px;
+  padding: calc(4px * var(--z));
+  border-radius: calc(12px * var(--z));
   border: 1px dashed var(--border-strong);
 }
 .add-column .inline-input {
-  padding: 6px;
+  padding: calc(6px * var(--z));
 }
 
 .inline-input-actions {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  gap: calc(6px * var(--z));
+  margin-top: calc(8px * var(--z));
 }
 
 /* ----------------------------------------------------------------- menus -- */
@@ -442,24 +466,24 @@ textarea::placeholder {
 .menu {
   position: absolute;
   right: 0;
-  top: calc(100% + 4px);
+  top: calc(100% + calc(4px * var(--z)));
   z-index: 20;
-  min-width: 160px;
-  padding: 6px;
+  min-width: calc(160px * var(--z));
+  padding: calc(6px * var(--z));
   background: var(--raised);
   border: 1px solid var(--border-strong);
-  border-radius: 10px;
+  border-radius: calc(10px * var(--z));
   box-shadow: var(--shadow-lift);
   cursor: default;
 }
 .menu button {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(10px * var(--z));
   width: 100%;
-  padding: 7px 10px;
+  padding: calc(7px * var(--z)) calc(10px * var(--z));
   border: none;
-  border-radius: 6px;
+  border-radius: calc(6px * var(--z));
   background: none;
   text-align: left;
   cursor: pointer;
@@ -474,13 +498,87 @@ textarea::placeholder {
   background: var(--danger-soft);
 }
 
+/* Settings menu */
+.settings-menu {
+  min-width: calc(250px * var(--z));
+}
+.menu .menu-row {
+  justify-content: space-between;
+  gap: calc(16px * var(--z));
+  min-height: calc(40px * var(--z));
+}
+.menu .zoom-row {
+  display: flex;
+  align-items: center;
+  padding: calc(4px * var(--z)) calc(6px * var(--z)) calc(4px * var(--z)) calc(10px * var(--z));
+  cursor: default;
+}
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: calc(2px * var(--z));
+}
+.menu .zoom-controls button {
+  width: auto;
+  padding: 0;
+}
+.menu .zoom-controls .icon-button {
+  width: calc(28px * var(--z));
+  height: calc(28px * var(--z));
+  justify-content: center;
+}
+.menu .zoom-controls .zoom-level {
+  min-width: calc(52px * var(--z));
+  height: calc(28px * var(--z));
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: transparent;
+}
+.icon-button.active {
+  background: var(--active);
+  color: var(--text);
+}
+
+/* A GNOME-style switch. */
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(40px * var(--z));
+  height: calc(22px * var(--z));
+  border-radius: calc(11px * var(--z));
+  background: var(--active);
+  transition: background 150ms ease;
+}
+.switch.on {
+  background: var(--accent-bg);
+}
+.switch-knob {
+  position: absolute;
+  top: calc(2px * var(--z));
+  left: calc(2px * var(--z));
+  width: calc(18px * var(--z));
+  height: calc(18px * var(--z));
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 150ms ease;
+}
+.switch.on .switch-knob {
+  transform: translateX(calc(18px * var(--z)));
+}
+
 /* ----------------------------------------------------------------- cards -- */
 
 .card {
-  padding: 10px 12px;
+  padding: calc(10px * var(--z)) calc(12px * var(--z));
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: calc(8px * var(--z));
   box-shadow: var(--shadow);
   cursor: pointer;
   touch-action: none;
@@ -508,19 +606,19 @@ textarea::placeholder {
 }
 .card-badges {
   display: flex;
-  gap: 10px;
-  margin-top: 8px;
+  gap: calc(10px * var(--z));
+  margin-top: calc(8px * var(--z));
 }
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 12px;
+  gap: calc(4px * var(--z));
+  font-size: calc(12px * var(--z));
   color: var(--muted);
 }
 .badge svg {
-  width: 14px;
-  height: 14px;
+  width: calc(14px * var(--z));
+  height: calc(14px * var(--z));
 }
 .badge.complete {
   color: var(--success);
@@ -535,17 +633,17 @@ textarea::placeholder {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 48px 24px;
+  padding: calc(48px * var(--z)) calc(24px * var(--z));
   background: var(--backdrop);
   overflow-y: auto;
   animation: fade 120ms ease-out;
 }
 .modal {
-  width: min(640px, 100%);
-  padding: 16px 24px 24px;
+  width: min(calc(640px * var(--z)), 100%);
+  padding: calc(16px * var(--z)) calc(24px * var(--z)) calc(24px * var(--z));
   background: var(--raised);
   border: 1px solid var(--border-strong);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--z));
   box-shadow: var(--shadow-lift);
   animation: rise 140ms ease-out;
 }
@@ -557,7 +655,7 @@ textarea::placeholder {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(calc(8px * var(--z)));
   }
 }
 
@@ -565,30 +663,30 @@ textarea::placeholder {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: calc(4px * var(--z));
 }
 .modal-top-actions {
   display: flex;
-  gap: 2px;
+  gap: calc(2px * var(--z));
 }
 .column-chip {
-  font-size: 12px;
+  font-size: calc(12px * var(--z));
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 2px 10px;
-  border-radius: 10px;
+  padding: calc(2px * var(--z)) calc(10px * var(--z));
+  border-radius: calc(10px * var(--z));
 }
 
 .card-title-input {
   width: 100%;
-  margin: 6px 0 4px;
-  padding: 4px 8px;
-  margin-left: -8px;
-  font-size: 22px;
+  margin: calc(6px * var(--z)) 0 calc(4px * var(--z));
+  padding: calc(4px * var(--z)) calc(8px * var(--z));
+  margin-left: -calc(8px * var(--z));
+  font-size: calc(22px * var(--z));
   font-weight: 700;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: calc(8px * var(--z));
   background: transparent;
   outline: none;
 }
@@ -602,14 +700,14 @@ textarea::placeholder {
 }
 
 .card-section {
-  margin-top: 20px;
+  margin-top: calc(20px * var(--z));
 }
 .card-section h3 {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-size: 13px;
+  gap: calc(8px * var(--z));
+  margin-bottom: calc(10px * var(--z));
+  font-size: calc(13px * var(--z));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -624,16 +722,16 @@ textarea::placeholder {
 
 textarea.description {
   display: block;
-  min-height: 84px;
+  min-height: calc(84px * var(--z));
   resize: none;
   overflow: hidden;
   line-height: 1.5;
 }
 
 .progress {
-  height: 4px;
-  margin-bottom: 8px;
-  border-radius: 2px;
+  height: calc(4px * var(--z));
+  margin-bottom: calc(8px * var(--z));
+  border-radius: calc(2px * var(--z));
   background: var(--hover);
   overflow: hidden;
 }
@@ -645,16 +743,16 @@ textarea.description {
 
 .checklist {
   list-style: none;
-  margin: 0 0 6px;
+  margin: 0 0 calc(6px * var(--z));
   padding: 0;
 }
 .checklist-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 2px 4px 2px 6px;
-  margin: 0 -6px;
-  border-radius: 6px;
+  gap: calc(8px * var(--z));
+  padding: calc(2px * var(--z)) calc(4px * var(--z)) calc(2px * var(--z)) calc(6px * var(--z));
+  margin: 0 -calc(6px * var(--z));
+  border-radius: calc(6px * var(--z));
 }
 .checklist-item:hover,
 .checklist-item:focus-within {
@@ -665,12 +763,12 @@ textarea.description {
 .check-box {
   display: grid;
   place-items: center;
-  width: 16px;
-  height: 16px;
+  width: calc(16px * var(--z));
+  height: calc(16px * var(--z));
   padding: 0;
   flex-shrink: 0;
   border: 1.5px solid var(--muted);
-  border-radius: 3px;
+  border-radius: calc(3px * var(--z));
   background: transparent;
   cursor: pointer;
 }
@@ -678,8 +776,8 @@ textarea.description {
   border-color: var(--text);
 }
 .check-box svg {
-  width: 12px;
-  height: 12px;
+  width: calc(12px * var(--z));
+  height: calc(12px * var(--z));
   fill: none;
   stroke: var(--text);
   stroke-width: 1.6;
@@ -689,7 +787,7 @@ textarea.description {
 .checklist-text {
   flex: 1;
   min-width: 0;
-  padding: 5px 2px;
+  padding: calc(5px * var(--z)) calc(2px * var(--z));
   border: none;
   background: transparent;
   outline: none;
@@ -708,7 +806,7 @@ textarea.description {
 }
 
 .add-item {
-  margin-left: -8px;
+  margin-left: -calc(8px * var(--z));
   color: var(--muted);
 }
 .add-item:hover {
@@ -720,17 +818,17 @@ textarea.description {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 20px;
+  bottom: calc(20px * var(--z));
   transform: translateX(-50%);
   z-index: 100;
   display: flex;
   align-items: center;
-  gap: 12px;
-  max-width: min(560px, calc(100% - 40px));
-  padding: 8px 8px 8px 16px;
+  gap: calc(12px * var(--z));
+  max-width: min(calc(560px * var(--z)), calc(100% - calc(40px * var(--z))));
+  padding: calc(8px * var(--z)) calc(8px * var(--z)) calc(8px * var(--z)) calc(16px * var(--z));
   background: #303035;
   color: #f3f3f5;
-  border-radius: 10px;
+  border-radius: calc(10px * var(--z));
   box-shadow: var(--shadow-lift);
 }
 .toast .icon-button {

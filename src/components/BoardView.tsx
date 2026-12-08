@@ -22,12 +22,13 @@ import { CardPreview } from "./CardItem";
 import CardModal from "./CardModal";
 import { InlineInput } from "./InlineInput";
 import { FolderOpenIcon, NewBoardIcon, PlusIcon } from "./Icons";
-import { ThemeToggle } from "./ThemeToggle";
+import { SettingsMenu, type ZoomControls } from "./SettingsMenu";
 
 interface Props {
   board: Board;
   theme: Theme;
   onToggleTheme: () => void;
+  zoom: ZoomControls;
   onCreateBoard: () => void;
   onOpenBoard: () => void;
   onError: (message: string) => void;
@@ -45,7 +46,7 @@ function parseKey(key: UniqueIdentifier): { kind: DragKind; id: number } {
 
 const columnOfCard = (columns: Column[], cardId: number) => columns.find((c) => c.cards.some((k) => k.id === cardId));
 
-export default function BoardView({ board, theme, onToggleTheme, onCreateBoard, onOpenBoard, onError }: Props) {
+export default function BoardView({ board, theme, onToggleTheme, zoom, onCreateBoard, onOpenBoard, onError }: Props) {
   const [columns, setColumns] = useState<Column[]>(board.columns);
   const [openCard, setOpenCard] = useState<number | null>(null);
   const [addingColumn, setAddingColumn] = useState(false);
@@ -243,64 +244,67 @@ export default function BoardView({ board, theme, onToggleTheme, onCreateBoard, 
           <button className="button flat" onClick={onOpenBoard} title="Open a board in a new window">
             <FolderOpenIcon /> Open Board
           </button>
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <SettingsMenu theme={theme} onToggleTheme={onToggleTheme} zoom={zoom} />
         </div>
       </header>
 
-      <DndContext
-        sensors={sensors}
-        collisionDetection={collisionDetection}
-        onDragStart={onDragStart}
-        onDragOver={onDragOver}
-        onDragEnd={onDragEnd}
-        onDragCancel={onDragCancel}
-      >
-        <main className="board">
-          <SortableContext items={columns.map((c) => columnKey(c.id))} strategy={horizontalListSortingStrategy}>
-            {columns.map((column) => (
-              <ColumnView
-                key={column.id}
-                column={column}
-                onRename={(name) => renameColumn(column.id, name)}
-                onDelete={() => deleteColumn(column)}
-                onAddCard={(title) => addCard(column.id, title)}
-                onOpenCard={setOpenCard}
-              />
-            ))}
-          </SortableContext>
+      {/* Zoom applies to the board and card form, not the header above. */}
+      <div className="board-zoom" style={{ "--z": zoom.zoom } as React.CSSProperties}>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={collisionDetection}
+          onDragStart={onDragStart}
+          onDragOver={onDragOver}
+          onDragEnd={onDragEnd}
+          onDragCancel={onDragCancel}
+        >
+          <main className="board">
+            <SortableContext items={columns.map((c) => columnKey(c.id))} strategy={horizontalListSortingStrategy}>
+              {columns.map((column) => (
+                <ColumnView
+                  key={column.id}
+                  column={column}
+                  onRename={(name) => renameColumn(column.id, name)}
+                  onDelete={() => deleteColumn(column)}
+                  onAddCard={(title) => addCard(column.id, title)}
+                  onOpenCard={setOpenCard}
+                />
+              ))}
+            </SortableContext>
 
-          <div className="add-column">
-            {addingColumn ? (
-              <InlineInput
-                placeholder="Column name"
-                submitLabel="Add Column"
-                onSubmit={addColumn}
-                onClose={() => setAddingColumn(false)}
-              />
-            ) : (
-              <button className="button ghost wide" onClick={() => setAddingColumn(true)}>
-                <PlusIcon /> Add Column
-              </button>
-            )}
-          </div>
-        </main>
+            <div className="add-column">
+              {addingColumn ? (
+                <InlineInput
+                  placeholder="Column name"
+                  submitLabel="Add Column"
+                  onSubmit={addColumn}
+                  onClose={() => setAddingColumn(false)}
+                />
+              ) : (
+                <button className="button ghost wide" onClick={() => setAddingColumn(true)}>
+                  <PlusIcon /> Add Column
+                </button>
+              )}
+            </div>
+          </main>
 
-        <DragOverlay>
-          {draggedColumn && <ColumnPreview column={draggedColumn} />}
-          {draggedCard && <CardPreview card={draggedCard} />}
-        </DragOverlay>
-      </DndContext>
+          <DragOverlay>
+            {draggedColumn && <ColumnPreview column={draggedColumn} />}
+            {draggedCard && <CardPreview card={draggedCard} />}
+          </DragOverlay>
+        </DndContext>
 
-      {openCard !== null && (
-        <CardModal
-          cardId={openCard}
-          columnName={columnOfCard(columns, openCard)?.name ?? ""}
-          onClose={() => setOpenCard(null)}
-          onSummaryChange={updateCardSummary}
-          onDelete={deleteCard}
-          onError={onError}
-        />
-      )}
+        {openCard !== null && (
+          <CardModal
+            cardId={openCard}
+            columnName={columnOfCard(columns, openCard)?.name ?? ""}
+            onClose={() => setOpenCard(null)}
+            onSummaryChange={updateCardSummary}
+            onDelete={deleteCard}
+            onError={onError}
+          />
+        )}
+      </div>
     </div>
   );
 }
