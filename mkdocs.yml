@@ -1,0 +1,29 @@
+site_name: TurtleFlow
+site_description: Slow and steady Kanban boards, each saved as a single .turtle file.
+repo_url: https://github.com/kumuthu53/turtleflow
+edit_uri: blob/main/docs/
+
+theme:
+  name: readthedocs
+  navigation_depth: 3
+  collapse_navigation: false
+
+extra_css:
+  - css/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Usage:
+      - Getting started: usage/getting-started.md
+      - Columns: usage/columns.md
+      - Cards: usage/cards.md
+      - Settings: usage/settings.md
+      - Board files: usage/board-files.md
+  - Keyboard shortcuts: shortcuts.md

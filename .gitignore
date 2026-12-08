@@ -9,3 +9,9 @@ prompts
 build-dir
 repo
 *.flatpak
+
+# MkDocs build output
+site/
+
+# Python virtual environment for building the docs
+.venv/
