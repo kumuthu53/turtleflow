@@ -109,11 +109,18 @@ EOF
 # --- Commit, tag, push -----------------------------------------------------
 git add package.json package-lock.json \
   src-tauri/tauri.conf.json src-tauri/Cargo.toml src-tauri/Cargo.lock
-git commit -m "🔖 $tag"
+if git diff --cached --quiet; then
+  # Version was already $next (e.g. tagging the first release): tag HEAD as-is.
+  echo "Version files already at $next; tagging the current commit."
+  committed=0
+else
+  git commit -m "🔖 $tag"
+  committed=1
+fi
 git tag -a "$tag" -m "$tag"
 
 if (( push )); then
-  git push origin main
+  (( committed )) && git push origin main
   git push origin "$tag"
   echo "Released $tag."
 else
