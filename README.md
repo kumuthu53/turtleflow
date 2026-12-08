@@ -26,10 +26,10 @@ npm run tauri build    # build release bundles
 cd src-tauri && cargo test   # storage tests
 ```
 
-The app icons in `src-tauri/icons` are generated from `src/assets/turtleflow-logo.svg`:
+The app icons in `src-tauri/icons` are generated from `src/assets/turtleflow-icon.svg` (the logo on a rounded square with a transparent margin):
 
 ```sh
-npx tauri icon src/assets/turtleflow-logo.svg
+npx tauri icon src/assets/turtleflow-icon.svg
 ```
 
 The UI font is Adwaita Sans. The system copy is used when it is installed (GNOME). Otherwise the bundled copy in `src/assets/fonts` is used (SIL Open Font License, see `LICENSE-AdwaitaSans.txt`).
