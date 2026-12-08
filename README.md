@@ -36,7 +36,3 @@ npx tauri icon src/assets/turtleflow-icon.svg
 
 The UI font is Adwaita Sans. The system copy is used when it is installed (GNOME). Otherwise the bundled copy in `src/assets/fonts` is used (SIL Open Font License, see `LICENSE-AdwaitaSans.txt`).
 
-## Packaging
-
-- **Linux / Flatpak**: see [`packaging/flatpak/README.md`](packaging/flatpak/README.md). The manifests install the desktop entry, AppStream metadata, icons and the `application/vnd.kumuthu.turtleflow` MIME type from `packaging/linux/`. The sandbox has `--filesystem=home` because SQLite writes a `-journal` file next to the board while saving. Access to just the one picked file isn't enough for that.
-- **Windows / macOS**: the `.turtle` file association is declared in `tauri.conf.json` (`bundle.fileAssociations`). On macOS, files opened from Finder arrive through `RunEvent::Opened`, which is handled in `src-tauri/src/lib.rs`.
