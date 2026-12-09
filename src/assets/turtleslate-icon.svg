@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512">
-  <title>TurtleFlow</title>
+  <title>TurtleSlate</title>
   <!-- App icon: the logo on a rounded square with a transparent margin, as
        desktops (GNOME, Gear Lever, macOS, Windows) don't round icons themselves.
-       Regenerate the icons with: npx tauri icon src/assets/turtleflow-icon.svg -->
+       Regenerate the icons with: npx tauri icon src/assets/turtleslate-icon.svg -->
   <rect x="40" y="40" width="432" height="432" rx="88" ry="88" fill="#3F6F9F"/>
   <g transform="translate(256 256) scale(0.84375) translate(-256 -256)">
   <defs>

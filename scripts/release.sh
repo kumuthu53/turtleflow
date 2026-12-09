@@ -103,7 +103,7 @@ replaceOnce('src-tauri/tauri.conf.json',
 replaceOnce('src-tauri/Cargo.toml',
   /(\[package\][\s\S]*?\nversion\s*=\s*")[^"]*(")/, `$1${v}$2`);
 replaceOnce('src-tauri/Cargo.lock',
-  /(name = "turtleflow"\nversion = ")[^"]*(")/, `$1${v}$2`);
+  /(name = "turtleslate"\nversion = ")[^"]*(")/, `$1${v}$2`);
 EOF
 
 # --- Commit, tag, push -----------------------------------------------------

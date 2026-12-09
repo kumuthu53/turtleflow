@@ -46,7 +46,7 @@ fn new_window(app: &AppHandle, file: Option<PathBuf>) -> tauri::Result<WebviewWi
         state.pending.lock().unwrap().insert(label.clone(), file);
     }
     WebviewWindowBuilder::new(app, &label, WebviewUrl::default())
-        .title("TurtleFlow")
+        .title("TurtleSlate")
         .inner_size(1200.0, 780.0)
         .min_inner_size(560.0, 420.0)
         // Native file drops would swallow the HTML drag events used for cards.
@@ -131,7 +131,7 @@ fn open_board(
     }
     let conn = db::open(&path).map_err(|e| format!("Could not open {}: {e}", path.display()))?;
     let board = db::load_board(&conn, &path).map_err(err)?;
-    let _ = window.set_title(&format!("{} — TurtleFlow", board_title(&path)));
+    let _ = window.set_title(&format!("{} — TurtleSlate", board_title(&path)));
     state
         .boards
         .lock()
@@ -292,7 +292,7 @@ fn delete_checklist_item(state: State<AppState>, window: Window, id: i64) -> Cmd
     with_board(&state, &window, |c| db::delete_checklist_item(c, id))
 }
 
-/// Files passed on the command line (e.g. "Open with TurtleFlow" on Linux and
+/// Files passed on the command line (e.g. "Open with TurtleSlate" on Linux and
 /// Windows).
 fn files_from_args() -> Vec<PathBuf> {
     std::env::args_os()
@@ -352,7 +352,7 @@ pub fn run() {
             preferences::set_zoom,
         ])
         .build(tauri::generate_context!())
-        .expect("error while building TurtleFlow");
+        .expect("error while building TurtleSlate");
 
     app.run(|_app, _event| {
         #[cfg(any(target_os = "macos", target_os = "ios"))]

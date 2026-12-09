@@ -43,7 +43,7 @@ export interface Preferences {
   zoom: number;
 }
 
-const FILTERS = [{ name: "TurtleFlow board", extensions: ["turtle"] }];
+const FILTERS = [{ name: "TurtleSlate board", extensions: ["turtle"] }];
 
 /** Asks for a location and creates a new board file there. Returns its path. */
 export async function pickNewBoardFile(): Promise<string | null> {

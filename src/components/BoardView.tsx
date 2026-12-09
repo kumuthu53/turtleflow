@@ -15,7 +15,7 @@ import {
 } from "@dnd-kit/core";
 import { arrayMove, horizontalListSortingStrategy, SortableContext } from "@dnd-kit/sortable";
 import { ask } from "@tauri-apps/plugin-dialog";
-import logo from "../assets/turtleflow-logo.svg";
+import logo from "../assets/turtleslate-logo.svg";
 import { api, errorMessage, type Board, type CardSummary, type Column, type Theme } from "../api";
 import { ColumnView, ColumnPreview } from "./ColumnView";
 import { CardPreview } from "./CardItem";

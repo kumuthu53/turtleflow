@@ -1,4 +1,4 @@
-import logo from "../assets/turtleflow-logo.svg";
+import logo from "../assets/turtleslate-logo.svg";
 import type { Theme } from "../api";
 import { FolderOpenIcon, NewBoardIcon } from "./Icons";
 import { SettingsMenu } from "./SettingsMenu";
@@ -18,7 +18,7 @@ export default function Launcher({ theme, onToggleTheme, onCreate, onOpen }: Pro
       </div>
       <div className="launcher-content">
         <img src={logo} className="launcher-logo" alt="" />
-        <h1>TurtleFlow</h1>
+        <h1>TurtleSlate</h1>
         <p className="muted">Slow and steady Kanban boards. Each board is saved as a single .turtle file.</p>
         <div className="launcher-actions">
           <button className="button primary large" onClick={onCreate}>

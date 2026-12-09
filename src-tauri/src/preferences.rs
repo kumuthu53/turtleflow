@@ -1,6 +1,6 @@
 //! Per-user preferences (as opposed to per-board settings, which live in the
 //! `.turtle` file). Stored as JSON in the platform's config directory, e.g.
-//! `~/.config/com.kumuthu.turtleflow/preferences.json` on Linux.
+//! `~/.config/com.kumuthu.turtleslate/preferences.json` on Linux.
 
 use std::{fs, path::PathBuf, sync::Mutex};
 

@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    turtleflow_lib::run()
+    turtleslate_lib::run()
 }

@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "TurtleFlow",
-  "mainBinaryName": "turtleflow",
+  "productName": "TurtleSlate",
+  "mainBinaryName": "turtleslate",
   "version": "0.1.0",
-  "identifier": "com.kumuthu.turtleflow",
+  "identifier": "com.kumuthu.turtleslate",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -21,7 +21,7 @@
     "targets": "all",
     "category": "Productivity",
     "shortDescription": "Kanban boards stored in .turtle files",
-    "longDescription": "TurtleFlow is a desktop Kanban board. Each board lives in a single .turtle file and every change is saved straight away.",
+    "longDescription": "TurtleSlate is a desktop Kanban board. Each board lives in a single .turtle file and every change is saved straight away.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -32,9 +32,9 @@
     "fileAssociations": [
       {
         "ext": ["turtle"],
-        "name": "TurtleFlow board",
-        "description": "TurtleFlow Kanban board",
-        "mimeType": "application/vnd.kumuthu.turtleflow",
+        "name": "TurtleSlate board",
+        "description": "TurtleSlate Kanban board",
+        "mimeType": "application/vnd.kumuthu.turtleslate",
         "role": "Editor"
       }
     ]
