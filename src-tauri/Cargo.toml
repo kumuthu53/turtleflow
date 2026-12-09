@@ -1,6 +1,6 @@
 [package]
 name = "turtleslate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Kanban boards stored in .turtle files"
 authors = ["Kumuthu Edirisinghe"]
 edition = "2024"
