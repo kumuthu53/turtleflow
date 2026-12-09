@@ -1,8 +1,8 @@
-# TurtleFlow
+# TurtleSlate
 
-TurtleFlow is a desktop Kanban board app for Linux, Windows and macOS.
+TurtleSlate is a desktop Kanban board app for Linux, Windows and macOS.
 
-![A TurtleFlow board](images/board.png)
+![A TurtleSlate board](images/board.png)
 
 ## What it does
 
@@ -15,6 +15,6 @@ TurtleFlow is a desktop Kanban board app for Linux, Windows and macOS.
 
 ## Where to next
 
-- [Installation](installation.md): download and install TurtleFlow.
+- [Installation](installation.md): download and install TurtleSlate.
 - [Getting started](usage/getting-started.md): create your first board.
 - [Keyboard shortcuts](shortcuts.md): a quick reference.

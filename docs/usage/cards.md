@@ -54,4 +54,4 @@ A checklist breaks a card into smaller steps. A progress bar and a count such as
 
 ## Delete a card
 
-Open the card and click the **trash** button at the top right of the form. TurtleFlow asks you to confirm before deleting it.
+Open the card and click the **trash** button at the top right of the form. TurtleSlate asks you to confirm before deleting it.

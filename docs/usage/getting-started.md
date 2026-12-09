@@ -2,9 +2,9 @@
 
 ## The start screen
 
-When you start TurtleFlow without opening a board, it shows the start screen.
+When you start TurtleSlate without opening a board, it shows the start screen.
 
-![The TurtleFlow start screen](../images/launcher.png)
+![The TurtleSlate start screen](../images/launcher.png)
 
 - **Create New Board…** asks where to save a new board file, then opens it.
 - **Open Existing Board…** asks you to pick a `.turtle` file, then opens it.
@@ -40,10 +40,10 @@ You can open a board in several ways:
 
 - From the start screen, with **Open Existing Board…**.
 - From a board window, with **Open Board** in the header.
-- By double-clicking a `.turtle` file in your file manager, or with **Open With → TurtleFlow**.
-- From a terminal: `turtleflow path/to/board.turtle`.
+- By double-clicking a `.turtle` file in your file manager, or with **Open With → TurtleSlate**.
+- From a terminal: `turtleslate path/to/board.turtle`.
 
-Each board opens in its own window. If the board is already open, TurtleFlow brings its window to the front instead of opening it twice.
+Each board opens in its own window. If the board is already open, TurtleSlate brings its window to the front instead of opening it twice.
 
 ## Saving
 

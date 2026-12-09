@@ -6,7 +6,7 @@ use std::{collections::HashMap, path::Path};
 use rusqlite::{Connection, OpenFlags, OptionalExtension, Result, Transaction, params};
 use serde::Serialize;
 
-/// Stored in `PRAGMA application_id` so TurtleFlow can recognise its files.
+/// Stored in `PRAGMA application_id` so TurtleSlate can recognise its files.
 const APPLICATION_ID: i32 = 0x5475_7274; // "Turt"
 /// Stored in `PRAGMA user_version`. Bump it and add a migration when the
 /// schema changes.
@@ -133,15 +133,15 @@ pub fn open(path: &Path) -> std::result::Result<Connection, String> {
     .map_err(|e| e.to_string())?;
     let app_id: i32 = conn
         .pragma_query_value(None, "application_id", |r| r.get(0))
-        .map_err(|_| "this is not a TurtleFlow board".to_string())?;
+        .map_err(|_| "this is not a TurtleSlate board".to_string())?;
     if app_id != APPLICATION_ID {
-        return Err("this is not a TurtleFlow board".into());
+        return Err("this is not a TurtleSlate board".into());
     }
     let version: i32 = conn
         .pragma_query_value(None, "user_version", |r| r.get(0))
         .map_err(|e| e.to_string())?;
     if version > SCHEMA_VERSION {
-        return Err("it was made by a newer version of TurtleFlow".into());
+        return Err("it was made by a newer version of TurtleSlate".into());
     }
     configure(&conn).map_err(|e| e.to_string())?;
     Ok(conn)
@@ -434,7 +434,7 @@ mod tests {
         impl Dir {
             pub fn new() -> Self {
                 let p = std::env::temp_dir().join(format!(
-                    "turtleflow-test-{}-{}",
+                    "turtleslate-test-{}-{}",
                     std::process::id(),
                     std::time::SystemTime::now()
                         .duration_since(std::time::UNIX_EPOCH)

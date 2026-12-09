@@ -69,8 +69,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: TurtleFlow ${{ github.ref_name }}
-          releaseBody: See the assets below to download TurtleFlow ${{ github.ref_name }}.
+          releaseName: TurtleSlate ${{ github.ref_name }}
+          releaseBody: See the assets below to download TurtleSlate ${{ github.ref_name }}.
           releaseDraft: false
           prerelease: false
           includeUpdaterJson: false

@@ -7,7 +7,7 @@ import Launcher from "./components/Launcher";
 import BoardView from "./components/BoardView";
 import { ErrorToast } from "./components/ErrorToast";
 
-const THEME_KEY = "turtleflow.theme";
+const THEME_KEY = "turtleslate.theme";
 
 function initialTheme(): Theme {
   return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";

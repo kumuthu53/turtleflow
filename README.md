@@ -1,11 +1,11 @@
-# TurtleFlow
+# TurtleSlate
 
 A desktop Kanban app built with Tauri 2, React and SQLite. Each board is a single `.turtle` file, and every change is written to it straight away.
 
 ## Using it
 
-- **Launch without a file**: TurtleFlow shows a start screen with **Create New Board…** and **Open Existing Board…**. Both use the system's native file dialog.
-- **Open a `.turtle` file** (double-click, "Open With", or `turtleflow path/to/board.turtle`): the board opens in its own window.
+- **Launch without a file**: TurtleSlate shows a start screen with **Create New Board…** and **Open Existing Board…**. Both use the system's native file dialog.
+- **Open a `.turtle` file** (double-click, "Open With", or `turtleslate path/to/board.turtle`): the board opens in its own window.
 - Each window shows one board. **New Board** and **Open Board** in a board's header open the other board in a new window. If a board is already open, its window comes to the front.
 - New boards start with three columns: `backlog`, `in-progress` and `done`.
 - **Columns**: add one with **Add Column**. Rename by double-clicking the name or from the **⋯** menu, and delete from the same menu. Drag a column by its header to reorder it.
@@ -13,7 +13,7 @@ A desktop Kanban app built with Tauri 2, React and SQLite. Each board is a singl
 - **Checklist**: click the square to tick an item, which puts a cross in it. Press **Enter** in an item to add a new item below it. Press **Backspace** in an empty item to remove it.
 - **Settings** (gear button, top right):
   - **Dark Mode**: on by default. The choice is saved in the board file.
-  - **Zoom**: scales the board and card form, but not the header. **Ctrl +** / **Ctrl −** zoom in and out, and **Ctrl 0** resets (⌘ on macOS). Zoom is a per-user preference that applies to every board. It's saved to `preferences.json` in the app's config folder: `~/.config/com.kumuthu.turtleflow/` on Linux, or `~/.var/app/com.kumuthu.turtleflow/config/com.kumuthu.turtleflow/` under Flatpak.
+  - **Zoom**: scales the board and card form, but not the header. **Ctrl +** / **Ctrl −** zoom in and out, and **Ctrl 0** resets (⌘ on macOS). Zoom is a per-user preference that applies to every board. It's saved to `preferences.json` in the app's config folder: `~/.config/com.kumuthu.turtleslate/` on Linux, or `~/.var/app/com.kumuthu.turtleslate/config/com.kumuthu.turtleslate/` under Flatpak.
 
 ## File format
 
@@ -28,10 +28,10 @@ npm run tauri build    # build release bundles
 cd src-tauri && cargo test   # storage tests
 ```
 
-The app icons in `src-tauri/icons` are generated from `src/assets/turtleflow-icon.svg` (the logo on a rounded square with a transparent margin):
+The app icons in `src-tauri/icons` are generated from `src/assets/turtleslate-icon.svg` (the logo on a rounded square with a transparent margin):
 
 ```sh
-npx tauri icon src/assets/turtleflow-icon.svg
+npx tauri icon src/assets/turtleslate-icon.svg
 ```
 
 The UI font is Adwaita Sans. The system copy is used when it is installed (GNOME). Otherwise the bundled copy in `src/assets/fonts` is used (SIL Open Font License, see `LICENSE-AdwaitaSans.txt`).

@@ -1,6 +1,6 @@
-site_name: TurtleFlow
+site_name: TurtleSlate
 site_description: Slow and steady Kanban boards, each saved as a single .turtle file.
-repo_url: https://github.com/kumuthu53/turtleflow
+repo_url: https://github.com/kumuthu53/turtleslate
 edit_uri: blob/main/docs/
 
 theme:

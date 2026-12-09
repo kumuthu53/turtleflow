@@ -26,7 +26,7 @@ Open the column's **⋯** menu and choose **Delete**.
 
 ![The column menu](../images/column-menu.png){ width="308" }
 
-An empty column is deleted straight away. If the column still has cards, TurtleFlow asks first, because its cards are deleted with it. To keep the cards, drag them to another column before deleting it.
+An empty column is deleted straight away. If the column still has cards, TurtleSlate asks first, because its cards are deleted with it. To keep the cards, drag them to another column before deleting it.
 
 ## Reorder columns
 

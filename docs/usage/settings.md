@@ -6,7 +6,7 @@ Click the **gear button** at the top right of a board window to open the setting
 
 ## Dark mode
 
-TurtleFlow starts in dark mode. Turn the **Dark Mode** switch off for the light theme.
+TurtleSlate starts in dark mode. Turn the **Dark Mode** switch off for the light theme.
 
 ![A board in the light theme](../images/board-light.png)
 
@@ -38,10 +38,10 @@ You can also use the keyboard while a board is open:
 
 ![The board zoomed out to 75%](../images/zoom-75.png)
 
-Zoom is a personal preference rather than part of the board. It applies to every board you open, and changing it in one window changes it in all of them. It is stored in a `preferences.json` file in TurtleFlow's settings folder:
+Zoom is a personal preference rather than part of the board. It applies to every board you open, and changing it in one window changes it in all of them. It is stored in a `preferences.json` file in TurtleSlate's settings folder:
 
 | System | Folder |
 | --- | --- |
-| Linux | `~/.config/com.kumuthu.turtleflow/` |
-| Windows | `%APPDATA%\com.kumuthu.turtleflow\` |
-| macOS | `~/Library/Application Support/com.kumuthu.turtleflow/` |
+| Linux | `~/.config/com.kumuthu.turtleslate/` |
+| Windows | `%APPDATA%\com.kumuthu.turtleslate\` |
+| macOS | `~/Library/Application Support/com.kumuthu.turtleslate/` |
