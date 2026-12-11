@@ -4,17 +4,21 @@
 use std::{collections::HashMap, path::Path};
 
 use rusqlite::{Connection, OpenFlags, OptionalExtension, Result, Transaction, params};
+use rusqlite_migration::{Error as MigrationError, M, MigrationDefinitionError, Migrations};
 use serde::Serialize;
 
 /// Stored in `PRAGMA application_id` so TurtleSlate can recognise its files.
 const APPLICATION_ID: i32 = 0x5475_7274; // "Turt"
-/// Stored in `PRAGMA user_version`. Bump it and add a migration when the
-/// schema changes.
-const SCHEMA_VERSION: i32 = 1;
 
 const DEFAULT_COLUMNS: [&str; 3] = ["backlog", "in-progress", "done"];
 
-const SCHEMA: &str = "
+/// Schema migrations, applied in order. `rusqlite_migration` records how many
+/// have run in `PRAGMA user_version`. To change the schema, append a new `M`;
+/// never edit or reorder one that has shipped.
+const MIGRATIONS: Migrations<'static> = Migrations::from_slice(MIGRATION_LIST);
+const MIGRATION_LIST: &[M<'static>] = &[M::up(SCHEMA_V1)];
+
+const SCHEMA_V1: &str = "
 CREATE TABLE settings (
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -101,16 +105,23 @@ pub fn create(path: &Path) -> std::result::Result<(), String> {
     if path.exists() {
         std::fs::remove_file(path).map_err(|e| e.to_string())?;
     }
-    init(path).map_err(|e| e.to_string())
+    init(path).inspect_err(|_| {
+        // Don't leave a half-made board behind.
+        let _ = std::fs::remove_file(path);
+    })
 }
 
-fn init(path: &Path) -> Result<()> {
-    let mut conn = Connection::open(path)?;
-    configure(&conn)?;
+fn init(path: &Path) -> std::result::Result<(), String> {
+    let mut conn = Connection::open(path).map_err(|e| e.to_string())?;
+    configure(&conn).map_err(|e| e.to_string())?;
+    MIGRATIONS.to_latest(&mut conn).map_err(|e| e.to_string())?;
+    seed(&mut conn).map_err(|e| e.to_string())
+}
+
+/// Marks a freshly migrated file as a board and fills in the defaults.
+fn seed(conn: &mut Connection) -> Result<()> {
     let tx = conn.transaction()?;
-    tx.execute_batch(SCHEMA)?;
     tx.pragma_update(None, "application_id", APPLICATION_ID)?;
-    tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
     for (i, name) in DEFAULT_COLUMNS.iter().enumerate() {
         tx.execute(
             "INSERT INTO columns (name, position) VALUES (?1, ?2)",
@@ -126,7 +137,7 @@ fn init(path: &Path) -> Result<()> {
 
 /// Opens an existing board file, checking that it really is one.
 pub fn open(path: &Path) -> std::result::Result<Connection, String> {
-    let conn = Connection::open_with_flags(
+    let mut conn = Connection::open_with_flags(
         path,
         OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NO_MUTEX,
     )
@@ -137,13 +148,13 @@ pub fn open(path: &Path) -> std::result::Result<Connection, String> {
     if app_id != APPLICATION_ID {
         return Err("this is not a TurtleSlate board".into());
     }
-    let version: i32 = conn
-        .pragma_query_value(None, "user_version", |r| r.get(0))
-        .map_err(|e| e.to_string())?;
-    if version > SCHEMA_VERSION {
-        return Err("it was made by a newer version of TurtleSlate".into());
-    }
     configure(&conn).map_err(|e| e.to_string())?;
+    MIGRATIONS.to_latest(&mut conn).map_err(|e| match e {
+        MigrationError::MigrationDefinition(MigrationDefinitionError::DatabaseTooFarAhead) => {
+            "it was made by a newer version of TurtleSlate".to_string()
+        }
+        e => format!("could not upgrade it: {e}"),
+    })?;
     Ok(conn)
 }
 
@@ -467,6 +478,24 @@ mod tests {
         let b = load_board(&conn, Path::new("x.turtle")).unwrap();
         assert_eq!(names(&conn), ["backlog", "in-progress", "done"]);
         assert_eq!(b.settings.get("theme").map(String::as_str), Some("dark"));
+    }
+
+    #[test]
+    fn migrations_are_valid() {
+        MIGRATIONS.validate().unwrap();
+    }
+
+    #[test]
+    fn rejects_boards_from_newer_versions() {
+        let d = tempdir::Dir::new();
+        let p = d.0.join("future.turtle");
+        create(&p).unwrap();
+        Connection::open(&p)
+            .unwrap()
+            .pragma_update(None, "user_version", 999)
+            .unwrap();
+        let err = open(&p).unwrap_err();
+        assert!(err.contains("newer version"), "{err}");
     }
 
     #[test]
