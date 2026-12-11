@@ -15,3 +15,5 @@ site/
 
 # Python virtual environment for building the docs
 .venv/
+
+scratch/
